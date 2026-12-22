@@ -2,8 +2,14 @@
 import { cn } from "@/lib/utils";
 import { ButtonHTMLAttributes, forwardRef } from "react";
 
-export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(
-  ({ className, variant = "primary", size = "md", children, disabled, ...props }, ref) => {
+// Hum yahan define kar rahe hain ki button mein 'variant' aur 'size' naam ke props ho sakte hain
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
+  size?: "sm" | "md" | "lg" | "xl";
+}
+
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ className, variant = "primary", size = "md", ...props }, ref) => {
     const base = "inline-flex items-center justify-center font-semibold rounded-[2px] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
     
     const variants = {
@@ -25,11 +31,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLBut
       <button
         ref={ref}
         className={cn(base, variants[variant], sizes[size], className)}
-        disabled={disabled}
         {...props}
-      >
-        {children}
-      </button>
+      />
     );
   }
 );
