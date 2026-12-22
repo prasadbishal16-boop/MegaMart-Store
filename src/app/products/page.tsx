@@ -2,10 +2,10 @@
 import { useSearchParams } from "next/navigation";
 import { products } from "@/lib/data";
 import { ProductCard } from "@/components/ProductCard";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { Product } from "@/types";
 
-export default function ProductsPage() {
+function ProductsContent() {
   const searchParams = useSearchParams();
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
 
@@ -48,5 +48,13 @@ export default function ProductsPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense fallback={<div className="p-12 text-center">Loading...</div>}>
+      <ProductsContent />
+    </Suspense>
   );
 }
